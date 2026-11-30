@@ -1,0 +1,35 @@
+{
+  "title": "Approvals",
+  "subtitle": "Requests that need the owner's decision",
+  "pendingBadge": "{count} waiting for a decision",
+  "approvedToast": "Approved",
+  "rejectedToast": "Rejected",
+  "rejectTitle": "Reject this request?",
+  "reason": "Reason (the requester sees it)",
+  "reasonRequired": "Write a short reason.",
+  "tabs": {
+    "pending": "Waiting",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "all": "All"
+  },
+  "empty": "No requests here.",
+  "emptyPending": "Nothing is waiting for a decision.",
+  "requestedBy": "Requested by {name}",
+  "decidedBy": "Decided by {name}",
+  "details": "Details",
+  "cancel": "Withdraw request",
+  "cancelled": "Request withdrawn",
+  "detail": {
+    "reasons": "Why approval is needed",
+    "discount": "Discount {pct}% (limit {limit}%)",
+    "creditLimit": "Credit {credit} would bring the balance over the limit of {limit}",
+    "oldPrices": "Current prices",
+    "newPrices": "New prices",
+    "qty": "Quantity",
+    "reason": "Reason",
+    "supplier": "Supplier",
+    "total": "Order total"
+  },
+  "filterType": "Type"
+}

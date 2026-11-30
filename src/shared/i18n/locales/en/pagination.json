@@ -1,0 +1,10 @@
+{
+  "previous": "Previous",
+  "next": "Next",
+  "showing": "{from}–{to} of {total}",
+  "page": "Page {page} of {pages}",
+  "label": "Pages",
+  "previousPage": "Go to previous page",
+  "nextPage": "Go to next page",
+  "morePages": "More pages"
+}

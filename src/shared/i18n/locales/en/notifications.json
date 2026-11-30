@@ -1,0 +1,8 @@
+{
+  "title": "Notifications",
+  "subtitle": "Approvals, stock alerts, site requests and cash differences",
+  "markAll": "Mark all as read",
+  "empty": "No notifications",
+  "emptyText": "You'll see approvals, low stock and site requests here.",
+  "unread": "unread"
+}

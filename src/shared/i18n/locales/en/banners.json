@@ -1,0 +1,10 @@
+{
+  "offlineTitle": "Offline.",
+  "offlineText": "Showing data from {time}. Changes can't be saved until the connection is back.",
+  "offlineNoData": "You can look around, but changes can't be saved until the connection is back.",
+  "updateText": "A new version of the app is ready. It installs by itself when you leave the app, or tap to update now.",
+  "updateNow": "Update now",
+  "queued_one": "{count} sale waiting to be sent",
+  "queued_other": "{count} sales waiting to be sent",
+  "sendNow": "Send now"
+}

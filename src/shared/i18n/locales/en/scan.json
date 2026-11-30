@@ -1,0 +1,14 @@
+{
+  "cameraTitle": "Scan barcode",
+  "cameraHint": "Point the camera at the barcode.",
+  "done": "Done",
+  "last": "Last scanned: {code}",
+  "starting": "Starting camera…",
+  "torchOn": "Light",
+  "unavailable": "The camera is not available on this device. Type the code instead.",
+  "button": "Scan",
+  "notFound": "No product with barcode {code}.",
+  "cameraHintContinuous": "Keep scanning: each barcode is added.",
+  "denied": "Camera access was refused. Allow the camera in the browser settings.",
+  "torchOff": "Light off"
+}

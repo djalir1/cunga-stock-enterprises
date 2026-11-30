@@ -1,0 +1,14 @@
+{
+  "required": "This is required.",
+  "email": "Enter a valid email address.",
+  "passwordMin": "At least 8 characters.",
+  "nameMin": "Enter at least 2 letters.",
+  "number": "Enter a number.",
+  "notNegative": "Must be 0 or more.",
+  "positive": "Must be more than 0.",
+  "tooLong": "Too long (maximum {max} characters).",
+  "max": "Can't be more than {max}.",
+  "phone": "Enter a phone number like +250 788 123 456.",
+  "pickOne": "Choose one.",
+  "dateOrder": "The end date must be after the start date."
+}
