@@ -1,0 +1,24 @@
+{
+  "name": "Cunga Stock Enterprise",
+  "short_name": "Cunga Stock",
+  "description": "One view of every division: sales, cash, stock, projects and approvals",
+  "id": "/?app=cunga-stock-enterprise",
+  "start_url": "/home?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#0B2A5B",
+  "background_color": "#FFFFFF",
+  "categories": ["business", "productivity", "finance"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Approvals", "short_name": "Approvals", "url": "/approvals", "icons": [{ "src": "/icon-maskable-192.png", "sizes": "192x192" }] },
+    { "name": "Point of sale", "short_name": "POS", "url": "/hardware/pos", "icons": [{ "src": "/icon-maskable-192.png", "sizes": "192x192" }] },
+    { "name": "Reports", "short_name": "Reports", "url": "/reports", "icons": [{ "src": "/icon-maskable-192.png", "sizes": "192x192" }] }
+  ]
+}
