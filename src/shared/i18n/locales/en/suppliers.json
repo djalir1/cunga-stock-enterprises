@@ -1,0 +1,10 @@
+{
+  "country": "Country",
+  "currency": "Currency",
+  "edit": "Edit supplier",
+  "empty": "No suppliers yet",
+  "emptyText": "Add the people and companies you buy from.",
+  "new": "Add supplier",
+  "subtitle": "One supplier list for the group, with what we owe each one",
+  "weOwe": "We owe"
+}
