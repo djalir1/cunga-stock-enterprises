@@ -1,0 +1,69 @@
+{
+  "allLocations": "All locations",
+  "brandPack": "Brand · pack",
+  "counts": {
+    "applied": "Count saved: {lines} correction(s) made",
+    "counted": "Counted: {name}",
+    "differences": "{lines} item(s) differ · {value}",
+    "empty": "No stock counts",
+    "emptyText": "Count a shop or warehouse to find differences.",
+    "expected": "Expected {qty}",
+    "sent": "{lines} difference(s) sent to the owner for approval",
+    "sheetHint": "Type what you count; leave empty when it matches.",
+    "start": "Start a count",
+    "startHint": "The list is filled with what the system expects.",
+    "started": "Count started",
+    "submit": "Finish count"
+  },
+  "empty": "No stock",
+  "emptyText": "Stock appears when goods are received.",
+  "exportTitle": "{division} stock",
+  "lines": {
+    "atLeastOne": "Add at least one product.",
+    "available": "{qty} available",
+    "notEnough": "Not enough stock there.",
+    "unitCost": "Unit cost ({currency})"
+  },
+  "low": "Low",
+  "lowOnly": "Low or out only",
+  "noMovements": "No stock movements",
+  "ok": "OK",
+  "onHand": "On hand",
+  "out": "Out",
+  "reorderLevel": "Reorder at",
+  "searchPlaceholder": "Product name or SKU…",
+  "subtitle": "What is in each shop and warehouse",
+  "subtitleValue": "Stock value {value}",
+  "tabs": {
+    "counts": "Counts",
+    "gradesBatches": "By grade & batch",
+    "locations": "By location",
+    "movements": "Movements",
+    "products": "By product"
+  },
+  "totalValue": "Total value",
+  "transfer": {
+    "button": "Transfer",
+    "done": "{number} done · {value}",
+    "empty": "No transfers",
+    "emptyText": "Move stock between shops and warehouses, or to a site.",
+    "from": "From",
+    "lines": "Products",
+    "pageSubtitle": "Moves between shops, warehouses and construction sites",
+    "project": "Project",
+    "siteHint": "Sent to a site: the cost goes to the project.",
+    "submit": "Transfer",
+    "subtitle": "Stock leaves one place and arrives in the other.",
+    "title": "Transfer stock",
+    "to": "To"
+  },
+  "writeoff": {
+    "button": "Write off",
+    "done": "Stock written off",
+    "reason": "Why (damaged, expired, lost…)",
+    "reasonRequired": "Say why the stock is written off.",
+    "submit": "Write off",
+    "subtitle": "The owner approves write-offs before stock changes.",
+    "title": "Write off stock"
+  }
+}

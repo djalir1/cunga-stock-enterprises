@@ -1,0 +1,52 @@
+{
+  "bills": {
+    "empty": "No supplier bills",
+    "owed": "We owe {amount}",
+    "paid": "Paid",
+    "pay": "Pay",
+    "payTitle": "Pay bill {number}"
+  },
+  "currency": "Currency",
+  "deliverTo": "Deliver to",
+  "direct": {
+    "button": "Receive without order",
+    "onCredit": "Pay later (supplier bill)",
+    "payNow": "Paid on the spot",
+    "subtitle": "For farmers, cooperatives and small buys",
+    "title": "Receive goods without an order"
+  },
+  "expected": "Expected",
+  "fxRate": "Rate (RWF per {currency})",
+  "grn": {
+    "againstPo": "Against order",
+    "direct": "Direct purchase",
+    "empty": "Nothing received yet"
+  },
+  "po": {
+    "approvalRule": "Orders above {amount} wait for the owner's approval.",
+    "costRequired": "Enter a cost for every line.",
+    "create": "Create order",
+    "created": "Order {number} created",
+    "empty": "No purchase orders",
+    "emptyText": "Order from a supplier; receive the goods when they arrive.",
+    "needsApproval": "Needs owner approval",
+    "new": "New purchase order",
+    "sendForApproval": "Send for approval",
+    "sent": "Order {number} sent to the owner for approval",
+    "totalRwf": "Total {amount}"
+  },
+  "receive": {
+    "all": "Receive all",
+    "done": "{number} received · {amount}",
+    "line": "Ordered {ordered} · received {received} · cost {cost}",
+    "qtyFor": "Quantity received for {name}",
+    "submit": "Receive goods"
+  },
+  "subtitle": "{division}: orders, goods received and what we owe suppliers",
+  "supplierInvoice": "Supplier invoice no.",
+  "tabs": {
+    "bills": "Supplier bills",
+    "orders": "Orders",
+    "received": "Received"
+  }
+}
