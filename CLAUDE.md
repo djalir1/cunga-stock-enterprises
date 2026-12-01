@@ -17,7 +17,7 @@ src/  App.tsx (providers; routes come from nav entries)  contexts/ (AuthContext:
       activity/ admin/ print/ hardware/ trading/ construction/ industrial/ auth/
 supabase/  migrations/ (<version>_<name>.sql = the MCP version)  seed.sql (demo, re-runnable)  tests/*.sql
 scripts/   check-i18n.mjs, gen-messages.mjs, make_icons.py, db.mjs
-docs/      ASSUMPTIONS.md  DATA_MODEL.md  INGANDA_AUDIT.md (split record)  client/ (MVBC profile)
+docs/      ASSUMPTIONS.md  DATA_MODEL.md  *_AUDIT.md (record of what was kept from the base product)  client/ (MVBC profile)
 ```
 
 Vite + React 18 + TypeScript strict, Tailwind + shadcn/ui, React Query, Supabase JS. Imports use `@/`. Pages are default
