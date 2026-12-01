@@ -1,0 +1,74 @@
+{
+  "age": {
+    "a0": "0–30 days",
+    "a31": "31–60 days",
+    "a61": "61–90 days",
+    "a90": "90+ days"
+  },
+  "payments": {
+    "subtitle": "Money in and out across the divisions",
+    "record": "Record payment",
+    "recordHint": "A customer payment without an invoice pays their oldest open invoices first.",
+    "direction": "In / out",
+    "party": "Paid by / to",
+    "other": "Other",
+    "fifoHint": "Paid against the oldest open invoices and instalments of this division.",
+    "referenceHint": "MoMo transaction ID, cheque or bank reference",
+    "saved": "Payment {number} saved",
+    "savedAdvance": "Payment {number} saved · {amount} kept as advance",
+    "net": "Net",
+    "count": "Payments",
+    "empty": "No payments in this period",
+    "emptyText": "Change the dates or filters, or record a payment."
+  },
+  "expenses": {
+    "subtitle": "Spending per division and category, with receipt photos",
+    "add": "Add expense",
+    "saved": "Expense saved",
+    "project": "Project / site",
+    "paidTo": "Paid to",
+    "receipt": "Receipt",
+    "byCategory": "By category",
+    "total": "Total {amount}",
+    "where": "Site / location",
+    "empty": "No expenses in this period",
+    "emptyText": "Record transport, fuel, rent and other costs here."
+  },
+  "cash": {
+    "subtitle": "End-of-day cash: what the system expects against what is in the drawer",
+    "countTitle": "Count today's cash",
+    "countHint": "Expected = cash sales and payments in − cash paid out − cash expenses at this location.",
+    "expected": "Expected cash",
+    "counted": "Counted cash",
+    "difference": "Difference",
+    "noteHint": "Explain any difference",
+    "save": "Save cash count",
+    "saved": "Cash count saved",
+    "savedDifference": "Saved — difference of {amount}; the owner is alerted",
+    "history": "Recent counts",
+    "matches": "Matches",
+    "empty": "No cash counts yet",
+    "emptyText": "Count the cash at the end of each day."
+  },
+  "receivables": {
+    "subtitle": "What each customer owes, combined across divisions, and how old it is",
+    "total": "Money owed to us",
+    "customers": "Customers owing",
+    "oldest": "Late since",
+    "empty": "Nobody owes money",
+    "emptyText": "Credit sales, instalments and rent due will show here."
+  },
+  "payables": {
+    "subtitle": "Supplier bills still to pay, and how old they are",
+    "total": "We owe suppliers",
+    "bills": "Open bills",
+    "suppliers": "Suppliers",
+    "ageing": "Ageing by supplier",
+    "pay": "Pay bill",
+    "payAll": "Pay the full balance",
+    "left": "{amount} left to pay",
+    "paid": "Payment to supplier saved",
+    "empty": "No unpaid supplier bills",
+    "emptyText": "Bills are created when goods are received."
+  }
+}

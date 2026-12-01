@@ -1,0 +1,48 @@
+{
+  "empty": "No data for this period",
+  "low": "Low",
+  "lowItems": "Low items",
+  "ok": "OK",
+  "onHand": "On hand",
+  "out": "Out",
+  "outItems": "Out of stock",
+  "pnl": {
+    "cogs": "Cost of goods sold",
+    "expense": "Expense",
+    "gross": "Gross profit",
+    "item": "Line",
+    "labour": "Site labour",
+    "margin": "Gross margin",
+    "materials": "Materials used on projects",
+    "net": "Net profit",
+    "revenue": "Sales",
+    "vat": "VAT collected (included in sales)"
+  },
+  "projects": {
+    "actual": "Actual cost",
+    "budget": "Budget",
+    "done": "Done",
+    "expenses": "Expenses",
+    "labour": "Labour",
+    "materials": "Materials",
+    "project": "Project",
+    "spent": "Spent"
+  },
+  "revenue": "Sales",
+  "salesByDay": "Sales per day",
+  "salesCount": "Number of sales",
+  "salesTotal": "Total sales",
+  "stockValue": "Stock value",
+  "subtitle": "Group and division reports, ready to export to PDF or Excel",
+  "unitCost": "Unit cost",
+  "owedToUs": "Money owed to us",
+  "weOwe": "Money we owe",
+  "tabs": {
+    "sales": "Sales",
+    "pnl": "Profit & loss",
+    "stock": "Stock",
+    "receivables": "Money owed to us",
+    "payables": "Money we owe",
+    "projects": "Project costs"
+  }
+}
