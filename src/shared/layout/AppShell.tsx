@@ -129,7 +129,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className={cn('min-h-screen transition-[margin] duration-300', collapsed ? 'lg:ml-[76px]' : 'lg:ml-64')}>
           <header className="sticky top-0 z-30 border-b border-border bg-card/80 backdrop-blur-xl pt-[env(safe-area-inset-top)]">
             <div className="flex h-16 items-center justify-between gap-2 px-3 sm:px-4 lg:px-6">
-              <div className="flex items-center gap-2 min-w-0">
+              <div className="flex flex-1 items-center gap-2 min-w-0">
                 <Button variant="ghost" size="icon" className="lg:hidden shrink-0" onClick={() => setMobileOpen(true)}
                   aria-label={t('shell.openMenu')} aria-expanded={mobileOpen}>
                   <Menu className="h-5 w-5" />

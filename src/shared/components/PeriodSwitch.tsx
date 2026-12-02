@@ -43,11 +43,11 @@ export function PeriodSwitch({ value, onChange, className }: { value: Period; on
   ];
   return (
     <div className={cn('space-y-2', className)}>
-      <div role="radiogroup" aria-label={t('common.period')} className="grid grid-cols-4 rounded-xl border border-border bg-muted/50 p-1 w-full sm:w-auto sm:inline-grid">
+      <div role="radiogroup" aria-label={t('common.period')} className="flex gap-1 rounded-xl border border-border bg-muted/50 p-1 w-full sm:w-auto sm:inline-flex">
         {opts.map(o => (
           <button key={o.key} type="button" role="radio" aria-checked={value.key === o.key}
             onClick={() => onChange(o.key === 'custom' ? resolve('custom', from, to) : resolve(o.key))}
-            className={cn('rounded-lg px-3 h-9 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring whitespace-nowrap',
+            className={cn('flex-auto rounded-lg px-1.5 sm:px-3 h-9 text-[13px] sm:text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring whitespace-nowrap',
               value.key === o.key ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground')}>
             {o.label}
           </button>

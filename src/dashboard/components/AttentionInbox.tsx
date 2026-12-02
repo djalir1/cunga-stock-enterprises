@@ -18,7 +18,8 @@ interface Item { key: string; rank: number; icon: LucideIcon; tone: 'problem' | 
 function Row({ it }: { it: Item }) {
   const Icon = it.icon;
   const body = (
-    <div className="flex items-start gap-3 py-3">
+    <div className="py-3">
+    <div className="flex items-start gap-3">
       <span className={cn('mt-0.5 w-9 h-9 rounded-xl flex items-center justify-center shrink-0',
         it.tone === 'problem' ? 'bg-destructive/10 text-destructive' : it.tone === 'watch' ? 'bg-warning/15 text-amber-700 dark:text-amber-300' : 'bg-primary/10 text-primary')}>
         <Icon className="w-4 h-4" aria-hidden />
@@ -26,9 +27,10 @@ function Row({ it }: { it: Item }) {
       <div className="min-w-0 flex-1">
         <p className="font-medium text-sm leading-snug line-clamp-2">{it.title}</p>
         {it.sub && <p className="text-xs text-muted-foreground mt-0.5 truncate">{it.sub}</p>}
-        {it.action && <div className="mt-2">{it.action}</div>}
       </div>
       {it.amount && <div className="text-sm font-semibold tabular-nums text-right shrink-0">{it.amount}</div>}
+    </div>
+    {it.action && <div className="mt-2 pl-12">{it.action}</div>}
     </div>
   );
   return (

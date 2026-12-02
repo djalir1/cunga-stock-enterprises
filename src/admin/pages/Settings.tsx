@@ -24,7 +24,7 @@ const HEALTH_KEYS = ['sales_drop_watch_pct', 'sales_drop_problem_pct', 'overdue_
 function Toggle({ id, label, hint, checked, onChange }: { id: string; label: string; hint?: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
     <div className="flex items-center justify-between gap-4 rounded-lg border border-border p-3">
-      <div><Label htmlFor={id}>{label}</Label>{hint && <p className="text-xs text-muted-foreground">{hint}</p>}</div>
+      <div className="min-w-0 flex-1"><Label htmlFor={id} className="break-words">{label}</Label>{hint && <p className="text-xs text-muted-foreground">{hint}</p>}</div>
       <Switch id={id} checked={checked} onCheckedChange={onChange} />
     </div>
   );

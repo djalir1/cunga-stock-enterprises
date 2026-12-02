@@ -17,8 +17,8 @@ export function Section({ title, description, action, link, linkLabel, children,
 }) {
   return (
     <Card className={className}>
-      <CardHeader className="flex-row items-center justify-between gap-2 space-y-0 p-4 sm:p-5 pb-2 sm:pb-3">
-        <div className="min-w-0">
+      <CardHeader className="flex-row flex-wrap items-center justify-between gap-2 space-y-0 p-4 sm:p-5 pb-2 sm:pb-3">
+        <div className="min-w-0 flex-1">
           <CardTitle className="text-base">{title}</CardTitle>
           {description && <p className="text-sm text-muted-foreground mt-0.5">{description}</p>}
         </div>

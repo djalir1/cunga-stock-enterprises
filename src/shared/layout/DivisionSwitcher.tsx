@@ -29,7 +29,7 @@ export function DivisionSwitcher({ className }: { className?: string }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="sm" className={cn('gap-2 h-9 max-w-[52vw] sm:max-w-xs', className)} aria-label={t('shell.switchDivision')}>
+        <Button variant="outline" size="sm" className={cn('gap-2 h-9 min-w-0 max-w-full sm:max-w-xs px-2.5 shrink', className)} aria-label={t('shell.switchDivision')}>
           <CurIcon className="w-4 h-4 shrink-0 text-primary" aria-hidden />
           <span className="truncate">{cur ? cur.short_name : t('shell.companyOverview')}</span>
           <ChevronsUpDown className="w-3.5 h-3.5 opacity-60 shrink-0" aria-hidden />

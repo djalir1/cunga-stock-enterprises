@@ -75,11 +75,11 @@ export function DataView<T>({ rows, columns, rowKey, loading, error, onRetry, em
             <CardContent className="p-4">
               {card && (
                 <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <p className="font-semibold truncate">{card.primary(row)}</p>
-                    {card.secondary && <p className="text-sm text-muted-foreground truncate">{card.secondary(row)}</p>}
+                  <div className="min-w-0 flex-1">
+                    <p className="font-semibold break-words">{card.primary(row)}</p>
+                    {card.secondary && <p className="text-sm text-muted-foreground break-words line-clamp-2">{card.secondary(row)}</p>}
                   </div>
-                  <div className="flex items-center gap-1 shrink-0">
+                  <div className="flex items-center gap-1 shrink-0 max-w-[50%]">
                     {card.aside && <div className="text-right">{card.aside(row)}</div>}
                     {onRowClick && <ChevronRight className="w-4 h-4 text-muted-foreground" aria-hidden />}
                   </div>
@@ -90,7 +90,7 @@ export function DataView<T>({ rows, columns, rowKey, loading, error, onRetry, em
                   {cardCols.map(c => (
                     <div key={c.key} className="min-w-0">
                       <dt className="text-xs text-muted-foreground">{c.header}</dt>
-                      <dd className="truncate">{c.cell(row)}</dd>
+                      <dd className="break-words">{c.cell(row)}</dd>
                     </div>
                   ))}
                 </dl>

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Bell, LogOut, Settings } from 'lucide-react';
+import { Bell, LogOut, Moon, Settings, Sun } from 'lucide-react';
+import { useTheme } from '@/contexts/ThemeContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { useT } from '@/shared/i18n/I18nProvider';
 import { Avatar, AvatarFallback } from '@/shared/ui/avatar';
@@ -15,6 +16,7 @@ export const initials = (name?: string | null) =>
 export function UserMenu() {
   const t = useT();
   const { access, divisions, can, signOut } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -44,6 +46,11 @@ export function UserMenu() {
             <Link to="/admin/settings"><Settings className="w-4 h-4 mr-2" aria-hidden /> {t('nav.pages.settings')}</Link>
           </DropdownMenuItem>
         )}
+        {/* Light / dark: the top-bar button is hidden on phones, so it lives here too */}
+        <DropdownMenuItem onSelect={e => { e.preventDefault(); toggleTheme(); }}>
+          {theme === 'light' ? <Moon className="w-4 h-4 mr-2" aria-hidden /> : <Sun className="w-4 h-4 mr-2" aria-hidden />}
+          {theme === 'light' ? t('shell.darkMode') : t('shell.lightMode')}
+        </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={() => signOut()} className="text-destructive focus:text-destructive">
           <LogOut className="w-4 h-4 mr-2" aria-hidden /> {t('common.signOut')}

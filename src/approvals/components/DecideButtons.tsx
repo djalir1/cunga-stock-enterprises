@@ -23,7 +23,7 @@ export function DecideButtons({ id, title, size = 'sm', className, onDone }: {
   const busy = approve.isPending || reject.isPending;
 
   return (
-    <div className={cn('flex gap-2', className)}>
+    <div className={cn('flex flex-wrap gap-2', className)}>
       <Button size={size} className="bg-success text-success-foreground hover:bg-success/90 gap-1" disabled={busy}
         onClick={e => { e.stopPropagation(); approve.mutate(undefined); }} aria-label={`${t('common.approve')}: ${title}`}>
         <Check className="w-4 h-4" aria-hidden /> {t('common.approve')}

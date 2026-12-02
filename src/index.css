@@ -138,6 +138,11 @@
     overflow-x: clip;
   }
 
+  /* Grid children may shrink below their content width, so one long line never widens the page */
+  .grid > * {
+    min-width: 0;
+  }
+
   /* Phones zoom in on text boxes under 16px and stay zoomed — keep them at 16px there */
   @media (max-width: 767px) {
     input, textarea, select {
