@@ -69,10 +69,7 @@ export default function Auth() {
       <div className="w-full max-w-md relative space-y-4">
         <Card className="animate-scale-in">
           <CardHeader className="text-center pb-2">
-            <img src="/brand/cunga-stock-wordmark.png" alt={t('common.appFullName')} className="mx-auto w-44 h-auto object-contain rounded-2xl bg-white p-3" />
-            <span className="mx-auto mt-2 inline-block rounded-full bg-success px-3 py-1 text-xs font-semibold uppercase tracking-wider text-success-foreground">
-              {t('common.appEdition')}
-            </span>
+            <img src="/brand/cunga-stock-wordmark.png" alt={t('common.appFullName')} className="mx-auto w-60 max-w-full h-auto object-contain rounded-2xl bg-white p-3" />
             <CardTitle className="sr-only">{t('common.appFullName')}</CardTitle>
             <CardDescription className="pt-2">{t('auth.tagline')}</CardDescription>
           </CardHeader>

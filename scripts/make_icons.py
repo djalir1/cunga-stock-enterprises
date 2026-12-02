@@ -1,7 +1,7 @@
 """Builds every Cunga Stock Enterprise icon from the HD logo (public/brand/cunga-stock-logo-source.jpeg).
 
-- The symbol (the "C" with the factory) becomes the phone / browser icons: text is unreadable that small.
-- The paper-textured background is turned pure white (or transparent for the -nobg files).
+- The symbol (the "C" with the buildings and arrow) becomes the phone / browser icons: text is unreadable that small.
+- The near-white background is turned pure white (or transparent for the -nobg files).
 Run: python scripts/make_icons.py
 """
 from PIL import Image, ImageFilter
@@ -36,8 +36,9 @@ def bbox(img, top, bottom):
                 xs.append(x); ys.append(y)
     return min(xs), min(ys), max(xs) + 1, max(ys) + 1
 
-# The symbol sits above the "Cunga stock" words (which start around 60% of the height)
-sx0, sy0, sx1, sy1 = bbox(im, 0, int(H * 0.575))
+# The symbol (the "C" with the buildings and the green arrow) sits above the "Cunga Stock" words,
+# which start just under 60% of the height
+sx0, sy0, sx1, sy1 = bbox(im, 0, int(H * 0.595))
 symbol = im.crop((sx0, sy0, sx1, sy1))
 print('symbol box', (sx0, sy0, sx1, sy1))
 
@@ -68,9 +69,8 @@ ico.save('public/favicon.ico', sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
 # Sidebar / header mark (transparent)
 square(symbol, 256, 0.02, transparent=True).save('public/brand/cunga-mark.png', optimize=True)
 
-# Wordmark: the mark and the "Cunga stock / Stock management system" words, cropped ABOVE the edition pill
-# painted into the source image. The "Enterprise Edition" pill is drawn in HTML instead.
-fx0, fy0, fx1, fy1 = bbox(im, 0, int(H * 0.795))
+# Full logo: the mark, "Cunga Stock" and the "Enterprise Edition" banner
+fx0, fy0, fx1, fy1 = bbox(im, 0, H)
 crop = (max(0, fx0 - 24), max(0, fy0 - 24), min(W, fx1 + 24), min(H, fy1 + 24))
 clean(im.crop(crop)).convert('RGB').save('public/brand/cunga-stock-enterprise-logo.png', optimize=True)
 clean(im.crop(crop), transparent=True).save('public/brand/cunga-stock-wordmark.png', optimize=True)

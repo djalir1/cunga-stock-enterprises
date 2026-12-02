@@ -202,11 +202,10 @@ def build(out):
     st = []
 
     # ───────────── Cover ─────────────
-    st += [Spacer(1, 18 * mm), Image('public/brand/cunga-stock-enterprise-logo.png', width=70 * mm, height=70 * mm * 881 / 970)]
-    pill = Table([[Paragraph('ENTERPRISE EDITION', ParagraphStyle('p', fontName='Sans-Bold', fontSize=10, textColor=colors.white, alignment=TA_CENTER))]],
-                 colWidths=[62 * mm], rowHeights=[9 * mm])
-    pill.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, -1), GREEN), ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'), ('ROUNDEDCORNERS', [12, 12, 12, 12])]))
-    st += [Spacer(1, 4 * mm), pill, Spacer(1, 12 * mm),
+    from PIL import Image as PILImage
+    lw, lh = PILImage.open('public/brand/cunga-stock-enterprise-logo.png').size  # the logo carries its own "Enterprise Edition" banner
+    st += [Spacer(1, 18 * mm), Image('public/brand/cunga-stock-enterprise-logo.png', width=110 * mm, height=110 * mm * lh / lw)]
+    st += [Spacer(1, 12 * mm),
            P('User Manual', ParagraphStyle('ct', fontName='Sans-Bold', fontSize=30, leading=36, textColor=NAVY, alignment=TA_CENTER)),
            P('How the system works — for the owner, managers, accountants, cashiers, storekeepers and site supervisors',
              ParagraphStyle('cs', fontName='Sans', fontSize=11, leading=16, textColor=GREY, alignment=TA_CENTER)),
