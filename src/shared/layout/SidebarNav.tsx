@@ -10,15 +10,6 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/shared/ui/tooltip';
 import { cn } from '@/shared/lib/utils';
 import { usePendingApprovals } from '@/shared/hooks/useBadges';
 
-/** One open group at a time, so the menu stays short: opening a group closes the other one,
- *  and going to a page opens that page's group. */
-function useOpenGroup(activeSection: string | undefined) {
-  const [open, setOpen] = useState<string>(activeSection ?? '');
-  useEffect(() => {
-    if (activeSection) setOpen(activeSection);
-  }, [activeSection]);
-  return [open, setOpen] as const;
-}
 
 const focusRing = 'outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar';
 
@@ -115,7 +106,9 @@ export function SidebarNav({ collapsed = false, large = false, onNavigate }: {
   const location = useLocation();
   const sections = visibleNav(can, hasDivision);
   const current = findPage(location.pathname);
-  const [open, setOpen] = useOpenGroup(current?.section.key);
+  // Every group starts closed and opens only when tapped; one at a time (opening one closes the other).
+  // The group holding the current page is highlighted, so you still see where you are.
+  const [open, setOpen] = useState('');
 
   if (collapsed) {
     return (
