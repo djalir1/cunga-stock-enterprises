@@ -10,26 +10,13 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/shared/ui/tooltip';
 import { cn } from '@/shared/lib/utils';
 import { usePendingApprovals } from '@/shared/hooks/useBadges';
 
-const OPEN_KEY = 'cse-nav-open';
-
-function readOpen(): string[] {
-  try {
-    const v = JSON.parse(localStorage.getItem(OPEN_KEY) ?? '[]');
-    return Array.isArray(v) ? v.filter(x => typeof x === 'string') : [];
-  } catch {
-    return [];
-  }
-}
-
-/** Open groups, remembered on this device; the group of the current page always opens. */
-function useOpenGroups(activeSection: string | undefined) {
-  const [open, setOpen] = useState<string[]>(readOpen);
+/** One open group at a time, so the menu stays short: opening a group closes the other one,
+ *  and going to a page opens that page's group. */
+function useOpenGroup(activeSection: string | undefined) {
+  const [open, setOpen] = useState<string>(activeSection ?? '');
   useEffect(() => {
-    if (activeSection) setOpen(o => (o.includes(activeSection) ? o : [...o, activeSection]));
+    if (activeSection) setOpen(activeSection);
   }, [activeSection]);
-  useEffect(() => {
-    try { localStorage.setItem(OPEN_KEY, JSON.stringify(open)); } catch { /* private mode */ }
-  }, [open]);
   return [open, setOpen] as const;
 }
 
@@ -128,7 +115,7 @@ export function SidebarNav({ collapsed = false, large = false, onNavigate }: {
   const location = useLocation();
   const sections = visibleNav(can, hasDivision);
   const current = findPage(location.pathname);
-  const [open, setOpen] = useOpenGroups(current?.section.key);
+  const [open, setOpen] = useOpenGroup(current?.section.key);
 
   if (collapsed) {
     return (
@@ -165,7 +152,7 @@ export function SidebarNav({ collapsed = false, large = false, onNavigate }: {
 
   return (
     <nav aria-label={t('shell.mainNav')}>
-      <Accordion.Root type="multiple" value={open} onValueChange={setOpen} className="space-y-1">
+      <Accordion.Root type="single" collapsible value={open} onValueChange={setOpen} className="space-y-1">
         {sections.map(s => {
           if (isSingle(s)) {
             return (
