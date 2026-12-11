@@ -167,7 +167,7 @@ export default function Materials() {
 
       <FormDialog open={!!openId && !!one} onOpenChange={o => { if (!o) close(); }} title={one ? `${one.number} · ${one.project?.name ?? ''}` : ''}
         description={one && <StatusPill status={one.status} />} className="sm:max-w-xl"
-        footer={!one ? null : one.status === 'pending' && can('materials.approve') ? (
+        footer={!one ? null : one.status === 'pending' && can('materials.approve') && hasDivision('construction') ? (
           deciding === 'reject'
             ? <><Button variant="outline" onClick={() => setDeciding(null)}>{t('common.back')}</Button>
                 <Button variant="destructive" disabled={decide.isPending || !comment.trim()} onClick={() => decide.mutate(false)}>{t('common.reject')}</Button></>

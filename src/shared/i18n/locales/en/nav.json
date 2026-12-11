@@ -51,7 +51,8 @@
     "activity": "Activity log",
     "users": "Users & roles",
     "settings": "Settings",
-    "locations": "Locations"
+    "locations": "Locations",
+    "siteRequests": "Site requests"
   },
   "bottom": {
     "home": "Home",

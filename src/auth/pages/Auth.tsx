@@ -1,3 +1,4 @@
+import { WELCOME_KEY } from '../welcome';
 import { useState } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { z } from 'zod';
@@ -33,6 +34,8 @@ const DEMO_ACCOUNTS: { email: string; label: MessageKey; scope: MessageKey }[] =
   { email: 'site@demo.cungastock.rw', label: 'auth.demo.site', scope: 'auth.demo.sites' },
 ];
 
+
+
 export default function Auth() {
   const t = useT();
   const location = useLocation();
@@ -57,6 +60,8 @@ export default function Auth() {
     const { error } = await signIn(parsed.data.email, parsed.data.password);
     setBusy(false);
     if (error) toast.error(t('auth.loginFailed'), { description: /invalid/i.test(error.message) ? t('auth.wrongPassword') : errorText(error, t) });
+    // The app greets the person by name once their account has loaded (AppShell)
+    else { try { sessionStorage.setItem(WELCOME_KEY, '1'); } catch { /* private mode */ } }
   };
 
   return (

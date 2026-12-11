@@ -5,6 +5,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useT } from '@/shared/i18n/I18nProvider';
 import { Avatar, AvatarFallback } from '@/shared/ui/avatar';
 import { Button } from '@/shared/ui/button';
+import { toast } from 'sonner';
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
 } from '@/shared/ui/dropdown-menu';
@@ -52,7 +53,7 @@ export function UserMenu() {
           {theme === 'light' ? t('shell.darkMode') : t('shell.lightMode')}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onSelect={() => signOut()} className="text-destructive focus:text-destructive">
+        <DropdownMenuItem onSelect={async () => { await signOut(); toast.success(t('auth.signedOut'), { description: t('auth.signedOutText') }); }} className="text-destructive focus:text-destructive">
           <LogOut className="w-4 h-4 mr-2" aria-hidden /> {t('common.signOut')}
         </DropdownMenuItem>
       </DropdownMenuContent>

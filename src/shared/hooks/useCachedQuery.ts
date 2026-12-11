@@ -40,16 +40,19 @@ export function useCachedQuery<T>(key: QueryKey, fn: () => Promise<T>, opts: { e
         throw err;
       }
     },
-    // Show the saved copy at once while the fresh one loads (fast first paint on 3G/4G)
+    // Show the saved copy at once while the fresh one loads (fast first paint on 3G/4G). It is not "offline data":
+    // the banner only appears when the fresh request actually failed.
     placeholderData: () => {
       const cached = readCache<T>(cacheKey);
-      return cached ? { data: cached.data, cachedAt: cached.at } : undefined;
+      return cached ? { data: cached.data, cachedAt: null } : undefined;
     },
   });
-  const cachedAt = q.data?.cachedAt ?? null;
+  const cachedAt = q.isPlaceholderData ? null : q.data?.cachedAt ?? null;
   useEffect(() => {
     if (cachedAt) setShownFrom(cachedAt);
     else if (q.isSuccess && !q.isPlaceholderData) setShownFrom(null);
   }, [cachedAt, q.isSuccess, q.isPlaceholderData]);
+  // Leaving the page must not leave the banner behind
+  useEffect(() => () => { if (cachedAt) setShownFrom(null); }, [cachedAt]);
   return { ...q, data: q.data?.data, cachedAt, isLoading: q.isLoading && !q.data };
 }

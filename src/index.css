@@ -133,8 +133,9 @@
     @apply font-semibold tracking-tight;
   }
 
-  /* Never let the page scroll sideways on a phone (clip keeps sticky headers working) */
-  html, body {
+  /* Never let the page scroll sideways on a phone (clip keeps sticky headers working). On #root, not html/body:
+     there it made pop-up menus count the page scroll twice and open off-screen once you had scrolled down. */
+  #root {
     overflow-x: clip;
   }
 

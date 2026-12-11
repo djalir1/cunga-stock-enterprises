@@ -67,7 +67,7 @@ const App = () => (
       <AuthProvider>
         <I18nFromAuth>
           <TooltipProvider>
-            <Sonner position="top-center" richColors closeButton />
+            <Sonner />
             <BrowserRouter>
               <AppRoutes />
             </BrowserRouter>

@@ -1,7 +1,10 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Bell, ChevronLeft, ChevronRight, Menu, Moon, Search, Sun } from 'lucide-react';
+import { toast } from 'sonner';
 import { useTheme } from '@/contexts/ThemeContext';
+import { useAuth } from '@/contexts/AuthContext';
+import { WELCOME_KEY } from '@/auth/welcome';
 import { useT } from '@/shared/i18n/I18nProvider';
 import { findPage, isSingle } from '@/shared/nav/navigation';
 import { useLiveBadges, useUnreadNotifications } from '@/shared/hooks/useBadges';
@@ -72,6 +75,17 @@ export function AppShell({ children }: { children: ReactNode }) {
   });
   const [mobileOpen, setMobileOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const { access } = useAuth();
+
+  // "Welcome, Jean" once, right after signing in (set by the sign-in page)
+  useEffect(() => {
+    if (!access?.full_name) return;
+    try {
+      if (sessionStorage.getItem(WELCOME_KEY) !== '1') return;
+      sessionStorage.removeItem(WELCOME_KEY);
+    } catch { return; }
+    toast.success(t('auth.signedIn', { name: access.full_name.split(' ')[0] }), { description: t('auth.signedInText') });
+  }, [access?.full_name, t]);
 
   useEffect(() => {
     try { localStorage.setItem(COLLAPSED_KEY, collapsed ? '1' : '0'); } catch { /* private mode */ }
