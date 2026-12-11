@@ -31,3 +31,18 @@ export function byCustomer(rows: BalanceRow[]) {
   }
   return m;
 }
+
+/** Which divisions each customer buys from (customer_divisions). Empty until the table exists, so the lists keep working. */
+export function useCustomerDivisions() {
+  return useQuery({
+    queryKey: ['customers', 'divisions'],
+    retry: false,
+    queryFn: async () => {
+      const { data, error } = await supabase.from('customer_divisions').select('customer_id, division_id');
+      const map = new Map<string, string[]>();
+      if (error) return map;
+      for (const r of data as { customer_id: string; division_id: string }[]) map.set(r.customer_id, [...(map.get(r.customer_id) ?? []), r.division_id]);
+      return map;
+    },
+  });
+}

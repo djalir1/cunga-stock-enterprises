@@ -37,7 +37,7 @@ without code. Items marked **🛠 Code** need a (small) change.
 | 18 | Owner and Accountant see all divisions. Everyone else sees only the divisions given to them; a person can have several. Division managers cannot see other divisions. |
 | 19 | Site supervisors see only the construction sites given to them. |
 | 20 | Accounts are created by the owner with a first password (shared by phone); there is no public sign-up and no email server is needed. Forgotten passwords are reset by the owner. |
-| 21 | One shared customer list for the whole group, with one combined balance that can be broken down per division. One shared supplier list. |
+| 21 | Customers belong to the divisions they buy from (`customer_divisions`). Division staff see only their divisions' customers; owner and accountant see all. A customer who buys from two divisions is **one** record linked to both, with one combined balance broken down per division. Adding a customer whose phone number is already on file links that customer instead of making a duplicate. Selling, signing a contract or receiving a payment links the customer automatically. One shared supplier list. |
 
 ## Divisions
 

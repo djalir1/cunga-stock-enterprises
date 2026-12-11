@@ -36,12 +36,19 @@
   "since": "late since {date}",
   "statement": "Statement",
   "statementOf": "Statement · {name}",
-  "subtitle": "One customer list for the whole group, with what each one owes",
+  "subtitle": "Customers of your businesses and what each one owes",
   "terms": "Payment terms",
   "tin": "TIN",
   "kinds": {
     "invoice": "Invoice",
     "instalment": "Due",
     "payment": "Payment"
-  }
+  },
+  "alreadyOnFile": "This phone number is already a customer. We linked that customer to your business instead of adding a copy.",
+  "pickDivision": "Choose at least one business.",
+  "buysFrom": "Buys from",
+  "buysFromHint": "One customer can buy from several businesses: one record, one balance split per business.",
+  "allDivisions": "All businesses",
+  "businesses": "Businesses",
+  "buysFromList": "buys from {list}"
 }

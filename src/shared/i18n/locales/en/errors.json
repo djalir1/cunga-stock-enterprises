@@ -18,6 +18,7 @@
     "sale_bad_discount": "The discount can't be more than the total.",
     "sale_credit_needs_customer": "Choose the customer to sell on credit.",
     "sale_bad_customer": "This customer is not active.",
+    "customer_name_required": "Enter the customer's name.",
     "sale_not_pending": "This sale is no longer waiting.",
     "payment_bad_method": "Choose how the money was paid.",
     "payment_bad_amount": "Enter an amount above 0.",

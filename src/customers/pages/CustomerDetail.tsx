@@ -21,7 +21,7 @@ import { exportExcel, exportPdf } from '@/shared/lib/export';
 import { formatDate, formatMoney, formatPhone } from '@/shared/lib/format';
 import type { MessageKey } from '@/shared/i18n/messages';
 import { CustomerForm } from '../components/CustomerForm';
-import { byCustomer, useBalances } from '../hooks';
+import { byCustomer, useBalances, useCustomerDivisions } from '../hooks';
 
 interface Statement { opening: number; closing: number; lines: { d: string; kind: string; ref: string; division: string; debit: number; credit: number }[] }
 
@@ -29,7 +29,8 @@ interface Statement { opening: number; closing: number; lines: { d: string; kind
 export default function CustomerDetail() {
   const t = useT();
   const { id } = useParams();
-  const { can, divisions, settings } = useAuth();
+  const { can, divisions, settings, divisionById } = useAuth();
+  const links = useCustomerDivisions();
   const [period, setPeriod] = usePeriod('month');
   const [editing, setEditing] = useState(false);
   const [paying, setPaying] = useState(false);
@@ -71,7 +72,8 @@ export default function CustomerDetail() {
 
   return (
     <div className="space-y-4 max-w-5xl mx-auto">
-      <PageHeader title={cu.name} description={`${t(`status.customer_${cu.kind}` as MessageKey)} · ${formatPhone(cu.phone)}`}
+      <PageHeader title={cu.name} description={[t(`status.customer_${cu.kind}` as MessageKey), formatPhone(cu.phone),
+        (links.data?.get(cu.id) ?? []).length ? t('customers.buysFromList', { list: (links.data?.get(cu.id) ?? []).map(d => divisionById(d)?.short_name).filter(Boolean).join(', ') }) : null].filter(Boolean).join(' · ')}
         actions={<>
           {phone && <Button variant="outline" asChild><a href={`tel:+${phone}`}><Phone className="w-4 h-4 mr-2" aria-hidden />{t('customers.call')}</a></Button>}
           {phone && <Button variant="outline" asChild><a href={`https://wa.me/${phone}`} target="_blank" rel="noreferrer"><MessageCircle className="w-4 h-4 mr-2" aria-hidden />WhatsApp</a></Button>}

@@ -11,7 +11,7 @@ divisions ─┬─< user_divisions >── profiles (role → roles ─< role_p
            ├─< locations (office | shop | warehouse | site | plant)
            ├─< products ─< product_units, product_prices (per price level)
            │       └─< stock_movements (immutable ledger) → views stock_levels, product_stock
-           ├─< sales ─< sale_lines            customers (shared) ─< sales, contracts, contract_schedule, payments
+           ├─< sales ─< sale_lines            customers ─< customer_divisions; customers ─< sales, contracts, contract_schedule, payments
            ├─< payments ─< payment_allocations → sale | contract_schedule | supplier_bill
            ├─< expenses, cash_counts          suppliers (shared) ─< purchase_orders, supplier_bills, shipments
            ├─< purchase_orders ─< purchase_order_lines;  goods_receipts ─< goods_receipt_lines;  supplier_bills
@@ -37,7 +37,8 @@ notifications (per user) · activity_log · company_settings (one row: threshold
 | `user_divisions`, `user_sites` | which divisions / construction sites a person sees |
 | `company_settings` | company info, approval thresholds and switches, VAT, price levels, bag sizes, payment methods, expense categories, health rules |
 | `locations` | shops, warehouses, sites, plant, office (division or group level) |
-| `customers`, `suppliers` | shared lists; customer price level, credit limit, terms |
+| `customers`, `suppliers` | customer price level, credit limit, terms; suppliers are shared |
+| `customer_divisions` | which divisions a customer buys from (drives who sees the customer); added by `save_customer` and automatically on sale / contract / payment |
 | `products`, `product_units`, `product_prices` | catalogue per division; units with size in base units; price per level per base unit |
 | `stock_movements` | every stock change (opening, receipt, sale, transfer, issue to project, adjustment, write-off, milling) with grade and batch; never edited |
 | `sales`, `sale_lines` | POS sales and orders; total, paid, balance (generated), cost, EBM no, delivery status, client_ref (offline idempotency) |
