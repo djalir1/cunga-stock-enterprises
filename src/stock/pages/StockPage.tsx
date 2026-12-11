@@ -1,6 +1,9 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowLeftRight, Boxes, Download, FileText, History, PackageMinus } from 'lucide-react';
+import { ArrowLeftRight, Boxes, Download, FileText, History, MoreHorizontal, PackageMinus, Plus } from 'lucide-react';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/shared/ui/dropdown-menu';
+import { ProductDialog } from '@/products/components/ProductDialog';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { useI18n } from '@/shared/i18n/I18nProvider';
@@ -45,6 +48,7 @@ export function StockPage({ division }: { division: DivisionCode }) {
   const [loc, setLoc] = useState('all');
   const [transfer, setTransfer] = useState(false);
   const [writeoff, setWriteoff] = useState(false);
+  const [adding, setAdding] = useState(false);
   const showValue = can('finance.view') || can('products.manage');
 
   const products = useCachedQuery(['stock', 'products', divisionId], async () =>
@@ -110,10 +114,19 @@ export function StockPage({ division }: { division: DivisionCode }) {
     <div className="space-y-4 max-w-7xl mx-auto">
       <PageHeader title={t(`nav.pages.${division}Stock` as MessageKey)} description={showValue ? t('stock.subtitleValue', { value: formatMoney(totalValue) }) : t('stock.subtitle')}
         actions={<>
-          {can('stock.transfer') && <Button variant="outline" onClick={() => setTransfer(true)}><ArrowLeftRight className="w-4 h-4 mr-2" />{t('stock.transfer.button')}</Button>}
-          {can('stock.adjust') && <Button variant="outline" onClick={() => setWriteoff(true)}><PackageMinus className="w-4 h-4 mr-2" />{t('stock.writeoff.button')}</Button>}
-          <Button variant="ghost" size="icon" onClick={() => doExport('xlsx')} aria-label={t('common.exportExcel')}><Download className="w-4 h-4" /></Button>
-          <Button variant="ghost" size="icon" onClick={() => doExport('pdf')} aria-label={t('common.exportPdf')}><FileText className="w-4 h-4" /></Button>
+          {can('products.manage') && <Button onClick={() => setAdding(true)}><Plus className="w-4 h-4 mr-2" aria-hidden />{t('products.new')}</Button>}
+          {can('stock.transfer') && <Button variant="outline" onClick={() => setTransfer(true)}><ArrowLeftRight className="w-4 h-4 mr-2" aria-hidden />{t('stock.transfer.button')}</Button>}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="icon" aria-label={t('common.more')}><MoreHorizontal className="w-4 h-4" aria-hidden /></Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-56">
+              {can('stock.adjust') && <DropdownMenuItem onSelect={() => setWriteoff(true)}><PackageMinus className="w-4 h-4 mr-2" aria-hidden />{t('stock.writeoff.button')}</DropdownMenuItem>}
+              {division === 'hardware' && <DropdownMenuItem asChild><Link to="/hardware/transfers"><History className="w-4 h-4 mr-2" aria-hidden />{t('nav.pages.transfers')}</Link></DropdownMenuItem>}
+              <DropdownMenuItem onSelect={() => doExport('xlsx')}><Download className="w-4 h-4 mr-2" aria-hidden />{t('common.exportExcel')}</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => doExport('pdf')}><FileText className="w-4 h-4 mr-2" aria-hidden />{t('common.exportPdf')}</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </>} />
 
       <div className="flex flex-col sm:flex-row gap-2 sm:items-center">
@@ -195,6 +208,7 @@ export function StockPage({ division }: { division: DivisionCode }) {
 
       <TransferDialog open={transfer} onOpenChange={setTransfer} divisionId={divisionId} defaultFrom={loc !== 'all' ? loc : undefined} />
       <WriteoffDialog open={writeoff} onOpenChange={setWriteoff} divisionId={divisionId} />
+      {adding && <ProductDialog product={null} divisionId={divisionId} onClose={() => setAdding(false)} />}
     </div>
   );
 }

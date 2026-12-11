@@ -3,7 +3,9 @@
   "afternoon": "Good afternoon, {name}",
   "evening": "Good evening, {name}",
   "ownerSubtitle": "How every business is doing · {range}",
-  "divisionsTitle": "Divisions",
+  "divisionsTitle": "Your businesses",
+  "divisionsHint": "Tap a business to see its details",
+  "openDivision": "Open",
   "groupTitle": "Group detail",
   "modulesTitle": "Open",
   "kpi": {

@@ -105,6 +105,8 @@
   "custom": "Custom",
   "period": "Period",
   "vsPrevious": "vs previous period",
+  "noChange": "No change",
+  "noComparison": "New",
   "good": "Good",
   "watch": "Watch",
   "problem": "Problem",

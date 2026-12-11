@@ -23,7 +23,7 @@ export default defineNav({
     { key: 'trading-sales', section: 'trading', order: 40, path: '/trading/sales', icon: ShoppingBag, labelKey: 'nav.pages.tradingSales', division: 'trading',
       perm: ['sales.create', 'finance.view', 'reports.view'], screen: () => createElement(Orders, { division: 'trading' }) },
     { key: 'landed-cost', section: 'trading', order: 50, path: '/trading/landed-cost', icon: Calculator, labelKey: 'nav.pages.landedCost', division: 'trading',
-      perm: ['shipments.manage', 'reports.view'], screen: LandedCost },
+      perm: ['shipments.manage', 'reports.view'], screen: LandedCost, hidden: true },
   ],
   routes: [{ path: '/trading/shipments/:id', screen: ShipmentDetail }],
 });

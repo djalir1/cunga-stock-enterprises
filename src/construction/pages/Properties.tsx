@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Building2, FileSignature, Pencil, Plus } from 'lucide-react';
+import { Building2, FileSignature, MapPin, Pencil, Plus } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { useT } from '@/shared/i18n/I18nProvider';
@@ -107,56 +107,72 @@ export default function Properties() {
   ].filter(g => g.items.length > 0);
 
   return (
-    <div className="space-y-4 max-w-6xl mx-auto">
+    <div className="space-y-4 max-w-5xl mx-auto">
       <PageHeader title={t('nav.pages.properties')} description={t('construction.properties.subtitle')}
         actions={can('properties.manage') && <Button onClick={() => setEditing('new')} className="gap-2"><Plus className="w-4 h-4" aria-hidden />{t('construction.properties.new')}</Button>} />
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2" role="radiogroup" aria-label={t('common.status')}>
+      <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="radiogroup" aria-label={t('common.status')}>
         {(['all', ...STATUSES] as const).map(s => (
           <button key={s} type="button" role="radio" aria-checked={filter === s} onClick={() => setFilter(s)}
-            className={cn('rounded-xl border px-3 py-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors',
-              filter === s ? 'border-primary bg-primary/10' : 'border-border bg-card hover:bg-muted/50')}>
-            <span className="block text-xs text-muted-foreground">{s === 'all' ? t('common.all') : t(`status.${s}` as MessageKey)}</span>
-            <span className="block text-xl font-bold tabular-nums">{s === 'all' ? units.length : counts[s]}</span>
+            className={cn('shrink-0 inline-flex items-center gap-2 rounded-full border h-9 px-3.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors',
+              filter === s ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card hover:bg-muted')}>
+            {s === 'all' ? t('common.all') : t(`status.${s}` as MessageKey)}
+            <span className={cn('tabular-nums text-xs font-semibold rounded-full px-1.5', filter === s ? 'bg-primary-foreground/20' : 'bg-muted')}>
+              {s === 'all' ? units.length : counts[s]}
+            </span>
           </button>
         ))}
       </div>
       {q.error ? <Card><ErrorState error={q.error} onRetry={() => q.refetch()} /></Card>
         : q.isLoading ? <Card><ListSkeleton /></Card>
         : groups.length === 0 ? <Card><EmptyState icon={Building2} title={t('construction.properties.empty')} text={t('construction.properties.emptyText')} /></Card>
-        : groups.map(g => (
-          <section key={g.key} aria-label={g.title} className="space-y-2">
-            <div className="flex items-center justify-between gap-2 px-1">
-              <div><h2 className="font-semibold">{g.title}</h2>{g.sub && <p className="text-xs text-muted-foreground">{g.sub}</p>}</div>
-              {g.building && can('properties.manage') && <Button size="sm" variant="ghost" className="gap-1" onClick={() => setEditing(g.building)}><Pencil className="w-4 h-4" aria-hidden />{t('common.edit')}</Button>}
-            </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2">
-              {g.items.map(u => (
-                <Card key={u.id}>
-                  <CardContent className="p-4 space-y-2">
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0">
-                        <p className="font-medium truncate">{u.name}</p>
+        : groups.map(g => {
+          const free = g.items.filter(u => u.status === 'available').length;
+          return (
+            <Card key={g.key} className="overflow-hidden">
+              <section aria-label={g.title}>
+                <div className="flex items-center gap-3 px-4 py-3 border-b border-border bg-muted/30">
+                  <span className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                    {g.building ? <Building2 className="w-4 h-4" aria-hidden /> : <MapPin className="w-4 h-4" aria-hidden />}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <h2 className="font-semibold leading-tight break-words">{g.title}</h2>
+                    <p className="text-xs text-muted-foreground break-words">
+                      {[g.sub, t('construction.properties.unitsSummary', { count: g.items.length, free })].filter(Boolean).join(' · ')}
+                    </p>
+                  </div>
+                  {g.building && can('properties.manage') && (
+                    <Button size="icon" variant="ghost" aria-label={t('construction.properties.edit')} onClick={() => setEditing(g.building)}><Pencil className="w-4 h-4" aria-hidden /></Button>
+                  )}
+                </div>
+                <ul className="divide-y divide-border">
+                  {g.items.map(u => (
+                    <li key={u.id} className="flex flex-wrap sm:flex-nowrap items-center gap-x-3 gap-y-2 px-4 py-3">
+                      <button type="button" disabled={!can('properties.manage')} onClick={() => setEditing(u)}
+                        className="min-w-0 flex-1 text-left rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default">
+                        <p className="font-medium break-words">{u.name}</p>
                         <p className="text-xs text-muted-foreground">
                           {[t(`status.property_${u.kind}` as MessageKey), u.size_sqm ? `${formatQty(u.size_sqm)} m²` : null, u.bedrooms ? t('construction.properties.beds', { count: u.bedrooms }) : null].filter(Boolean).join(' · ')}
                         </p>
+                      </button>
+                      <div className="text-right text-sm tabular-nums leading-tight sm:w-36">
+                        {u.sale_price ? <p className="font-semibold">{formatMoney(u.sale_price)}</p> : null}
+                        {u.monthly_rent ? <p className="text-xs text-muted-foreground">{t('construction.properties.perMonth', { amount: formatMoney(u.monthly_rent) })}</p> : null}
                       </div>
-                      <StatusPill status={u.status} />
-                    </div>
-                    <p className="text-sm tabular-nums">
-                      {u.sale_price ? formatMoney(u.sale_price) : ''}{u.sale_price && u.monthly_rent ? ' · ' : ''}{u.monthly_rent ? t('construction.properties.perMonth', { amount: formatMoney(u.monthly_rent) }) : ''}
-                    </p>
-                    <div className="flex gap-2">
-                      {(u.status === 'available' || u.status === 'reserved') && can('contracts.manage') && (
-                        <Button size="sm" className="gap-1" onClick={() => setContractFor(u.id)}><FileSignature className="w-4 h-4" aria-hidden />{t('construction.contracts.new')}</Button>
+                      <div className="sm:w-24 flex sm:justify-end"><StatusPill status={u.status} /></div>
+                      {can('contracts.manage') && (
+                        <div className="sm:w-[7.5rem] flex sm:justify-end">
+                          {(u.status === 'available' || u.status === 'reserved') && (
+                            <Button size="sm" variant="outline" className="gap-1" onClick={() => setContractFor(u.id)}><FileSignature className="w-4 h-4" aria-hidden />{t('construction.properties.sellOrRent')}</Button>
+                          )}
+                        </div>
                       )}
-                      {can('properties.manage') && <Button size="sm" variant="ghost" className="gap-1" onClick={() => setEditing(u)}><Pencil className="w-4 h-4" aria-hidden />{t('common.edit')}</Button>}
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </section>
-        ))}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </Card>
+          );
+        })}
       <PropertyForm open={editing !== null} onOpenChange={o => { if (!o) setEditing(null); }} property={editing === 'new' ? null : editing} buildings={buildings} />
       <ContractForm open={contractFor !== null} onOpenChange={o => { if (!o) setContractFor(null); }} propertyId={contractFor ?? undefined}
         onSaved={id => navigate(`/construction/contracts/${id}`)} />

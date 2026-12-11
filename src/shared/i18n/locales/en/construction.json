@@ -113,8 +113,10 @@
     "perMonth": "{amount} / month",
     "salePrice": "Sale price",
     "size": "Size (m²)",
-    "standalone": "Not in a building",
-    "subtitle": "Buildings, units and plots: available, reserved, sold, rented"
+    "standalone": "Plots, shops and other",
+    "sellOrRent": "Sell or rent",
+    "unitsSummary": "{count} units, {free} available",
+    "subtitle": "Everything we sell or rent out, grouped by building. Tap a unit to edit it."
   },
   "updates": {
     "empty": "No progress logged yet",

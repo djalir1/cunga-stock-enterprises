@@ -18,6 +18,17 @@ export interface ExportOptions<T> {
   company?: string;
 }
 
+const LOGO = '/brand/cunga-stock-enterprise-logo.png';
+const LOGO_RATIO = 926 / 607;
+let logoCache: Promise<string | null> | null = null;
+/** The Cunga Stock Enterprise logo as a data URL (fetched once; exports still work without it) */
+function logoDataUrl(): Promise<string | null> {
+  logoCache ??= fetch(LOGO).then(r => (r.ok ? r.blob() : null)).then(b => (b ? new Promise<string>((res, rej) => {
+    const fr = new FileReader(); fr.onload = () => res(fr.result as string); fr.onerror = rej; fr.readAsDataURL(b);
+  }) : null)).catch(() => null);
+  return logoCache;
+}
+
 function save(blob: Blob, name: string) {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -32,6 +43,13 @@ export async function exportExcel<T>(o: ExportOptions<T>) {
   const wb = new ExcelJS.Workbook();
   wb.creator = 'Cunga Stock Enterprise';
   const ws = wb.addWorksheet(o.title.slice(0, 31));
+  const logo = await logoDataUrl();
+  if (logo) {
+    // Logo in the top-left corner, then the title below it
+    const id = wb.addImage({ base64: logo, extension: 'png' });
+    ws.addImage(id, { tl: { col: 0, row: 0 }, ext: { width: 110, height: 110 / LOGO_RATIO } });
+    for (let i = 0; i < 4; i++) ws.addRow([]);
+  }
   ws.addRow([o.company ? `${o.company} — ${o.title}` : o.title]).font = { bold: true, size: 14 };
   if (o.subtitle) ws.addRow([o.subtitle]).font = { italic: true, color: { argb: 'FF64748B' } };
   ws.addRow([]);
@@ -50,15 +68,24 @@ export async function exportPdf<T>(o: ExportOptions<T>) {
   const landscape = o.columns.length > 6;
   const doc = new jsPDF({ orientation: landscape ? 'landscape' : 'portrait', unit: 'pt', format: 'a4' });
   const w = doc.internal.pageSize.getWidth();
+  const logo = await logoDataUrl();
   doc.setFillColor(11, 42, 91);
   doc.rect(0, 0, w, 6, 'F');
+  // Header: logo on the left, company / title / period next to it, date on the right
+  const logoH = 44; const logoW = logoH * LOGO_RATIO;
+  if (logo) doc.addImage(logo, 'PNG', 40, 18, logoW, logoH);
+  const x = logo ? 40 + logoW + 14 : 40;
   doc.setFontSize(9); doc.setTextColor(100);
-  doc.text(o.company ?? '', 40, 30);
+  doc.text(o.company ?? '', x, 30);
   doc.setFontSize(16); doc.setTextColor(11, 42, 91);
-  doc.text(o.title, 40, 52);
-  if (o.subtitle) { doc.setFontSize(10); doc.setTextColor(100); doc.text(o.subtitle, 40, 68); }
+  doc.text(o.title, x, 50);
+  if (o.subtitle) { doc.setFontSize(10); doc.setTextColor(100); doc.text(o.subtitle, x, 65); }
+  doc.setFontSize(8); doc.setTextColor(140);
+  doc.text(new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }), w - 40, 30, { align: 'right' });
+  doc.setDrawColor(226, 232, 240);
+  doc.line(40, 74, w - 40, 74);
   autoTable(doc, {
-    startY: o.subtitle ? 80 : 66,
+    startY: 86,
     head: [o.columns.map(c => c.header)],
     body: o.rows.map(r => o.columns.map(c => { const v = c.value(r); return v === null || v === undefined ? '' : String(v); })),
     styles: { fontSize: 8, cellPadding: 4 },

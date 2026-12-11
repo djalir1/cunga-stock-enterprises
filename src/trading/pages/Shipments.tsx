@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Plus, Ship } from 'lucide-react';
+import { Calculator, Plus, Ship } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { useI18n } from '@/shared/i18n/I18nProvider';
@@ -46,7 +46,10 @@ export default function Shipments() {
   return (
     <div className="space-y-4 max-w-6xl mx-auto">
       <PageHeader title={t('nav.pages.shipments')} description={t('trading.shipments.subtitle')} viewOnly={!canManage}
-        actions={canManage && <Button className="gap-2" onClick={() => setCreating(true)}><Plus className="w-4 h-4" aria-hidden />{t('trading.shipments.new')}</Button>} />
+        actions={<>
+          <Button asChild variant="outline" className="gap-2"><Link to="/trading/landed-cost"><Calculator className="w-4 h-4" aria-hidden />{t('nav.pages.landedCost')}</Link></Button>
+          {canManage && <Button className="gap-2" onClick={() => setCreating(true)}><Plus className="w-4 h-4" aria-hidden />{t('trading.shipments.new')}</Button>}
+        </>} />
       <Tabs value={tab} onValueChange={v => setTab(v as Tab)}>
         <TabsList className="grid grid-cols-3 w-full sm:w-auto sm:inline-grid">
           {(['open', 'received', 'all'] as Tab[]).map(k => <TabsTrigger key={k} value={k}>{t(`trading.shipments.tabs.${k}`)}</TabsTrigger>)}

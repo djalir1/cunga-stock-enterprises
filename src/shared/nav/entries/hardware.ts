@@ -16,7 +16,7 @@ export default defineNav({
     { key: 'hardware-purchasing', section: 'hardware', order: 30, path: '/hardware/purchasing', icon: Truck, labelKey: 'nav.pages.purchasing', division: 'hardware',
       perm: ['purchases.manage', 'stock.receive'], screen: () => createElement(Purchasing, { division: 'hardware' }) },
     { key: 'transfers', section: 'hardware', order: 50, path: '/hardware/transfers', icon: ArrowLeftRight, labelKey: 'nav.pages.transfers', division: 'hardware',
-      perm: ['stock.transfer', 'stock.view'], screen: Transfers },
+      perm: ['stock.transfer', 'stock.view'], screen: Transfers, hidden: true },
     { key: 'hardware-sales', section: 'hardware', order: 60, path: '/hardware/sales', icon: History, labelKey: 'nav.pages.hardwareSales', division: 'hardware',
       perm: ['sales.create', 'finance.view', 'reports.view'], screen: () => createElement(Sales, { division: 'hardware' }) },
   ],

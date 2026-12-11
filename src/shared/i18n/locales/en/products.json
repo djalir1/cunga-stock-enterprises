@@ -36,5 +36,21 @@
   "unitsHint": "Other units, sized in {unit}",
   "vat": "VAT applies",
   "grades": "Sold by grade (1 / 2 / 3)",
-  "batches": "Track batches"
+  "batches": "Track batches",
+  "add": {
+    "intro": "Two steps: what it is, then its price. Everything else is optional.",
+    "step1": "What are you adding?",
+    "business": "Which business sells it?",
+    "name": "Product name",
+    "namePlaceholder": "e.g. Cement 32.5R 50 kg",
+    "categoryPlaceholder": "e.g. Cement",
+    "pickCategory": "Existing categories",
+    "countedIn": "Counted in",
+    "countedInHint": "The smallest unit you count stock in (bag, piece, kg, litre…). Bigger packs like cartons are added after saving.",
+    "step2": "Price for one {unit}",
+    "priceHint": "Only the retail price is required. Leave the others empty to use retail.",
+    "more": "More details (optional): code, barcode, brand, reorder level, VAT",
+    "skuHint": "Leave empty and a code is made for you.",
+    "save": "Add product"
+  }
 }

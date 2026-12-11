@@ -15,13 +15,13 @@ import { useAttention, useDivisionCards, useGroupView, useKpis } from '../hooks/
 function greeting(h: number) { return h < 12 ? 'dashboard.morning' : h < 17 ? 'dashboard.afternoon' : 'dashboard.evening'; }
 
 /**
- * The owner's 60-second view: period switch, 4 headline numbers, what needs attention (approve right there),
- * one health card per division, then the group detail below the fold.
+ * The owner's 60-second view: 4 headline numbers for the whole group, then one card per business (tap to open it),
+ * then what needs attention (approve right there), then the group detail below the fold.
  */
 function OwnerDashboard() {
   const { t } = useI18n();
   const { access } = useAuth();
-  const [period, setPeriod] = usePeriod('today');
+  const [period, setPeriod] = usePeriod('month');
   const kpis = useKpis(period);
   const attention = useAttention();
   const cards = useDivisionCards(period);
@@ -35,17 +35,18 @@ function OwnerDashboard() {
         actions={<PeriodSwitch value={period} onChange={setPeriod} />} />
       <KpiRow data={kpis.data} loading={kpis.isLoading}
         links={{ sales: '/reports?tab=sales', cash: '/finance/payments', receivables: '/finance/receivables', stock: '/reports?tab=stock' }} />
-      <div className="grid lg:grid-cols-5 gap-4">
-        <AttentionInbox data={attention.data} loading={attention.isLoading} className="lg:col-span-3" />
-        <section className="lg:col-span-2 space-y-3" aria-labelledby="div-health">
-          <h2 id="div-health" className="text-base font-semibold px-1">{t('dashboard.divisionsTitle')}</h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-1 gap-3">
-            {cards.isLoading && !cards.data
-              ? Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-36" />)
-              : (cards.data ?? []).map(d => <DivisionHealthCard key={d.id} d={d} />)}
-          </div>
-        </section>
-      </div>
+      <section className="space-y-3" aria-labelledby="div-health">
+        <div className="px-1">
+          <h2 id="div-health" className="text-base font-semibold">{t('dashboard.divisionsTitle')}</h2>
+          <p className="text-xs text-muted-foreground">{t('dashboard.divisionsHint')}</p>
+        </div>
+        <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-3">
+          {cards.isLoading && !cards.data
+            ? Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-40" />)
+            : (cards.data ?? []).map(d => <DivisionHealthCard key={d.id} d={d} />)}
+        </div>
+      </section>
+      <AttentionInbox data={attention.data} loading={attention.isLoading} />
       <InstallCard />
       <h2 className="text-base font-semibold px-1 pt-2">{t('dashboard.groupTitle')}</h2>
       <GroupView data={group.data} loading={group.isLoading} />

@@ -10,7 +10,7 @@ const Deliveries = lazy(() => import('@/orders/pages/DeliveriesPage'));
 export default defineNav({
   pages: [
     { key: 'catalogue', section: 'industrial', order: 10, path: '/industrial/catalogue', icon: LayoutGrid, labelKey: 'nav.pages.catalogue', division: 'industrial',
-      perm: ['products.manage', 'sales.create', 'stock.view'], screen: Catalogue },
+      perm: ['products.manage', 'sales.create', 'stock.view'], screen: Catalogue, hidden: true },
     { key: 'industrial-orders', section: 'industrial', order: 20, path: '/industrial/orders', icon: ClipboardList, labelKey: 'nav.pages.orders', division: 'industrial',
       perm: ['sales.create', 'finance.view', 'reports.view'], screen: () => createElement(Orders, { division: 'industrial' }) },
     { key: 'industrial-stock', section: 'industrial', order: 30, path: '/industrial/stock', icon: Boxes, labelKey: 'nav.pages.industrialStock', division: 'industrial',

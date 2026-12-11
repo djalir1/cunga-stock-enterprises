@@ -147,11 +147,11 @@ export function SidebarNav({ collapsed = false, large = false, onNavigate }: {
     <nav aria-label={t('shell.mainNav')}>
       <Accordion.Root type="single" collapsible value={open} onValueChange={setOpen} className="space-y-1">
         {sections.map(s => {
-          if (isSingle(s)) {
-            return (
-              <PageLink key={s.key} page={s.pages[0]} active={current?.path === s.pages[0].path}
-                large={large} onNavigate={onNavigate} />
-            );
+          // Home pages (Overview, Approvals) are always one tap away: plain links, no group to open
+          if (isSingle(s) || s.key === 'home') {
+            return s.pages.map(p => (
+              <PageLink key={p.key} page={p} active={current?.path === p.path} large={large} onNavigate={onNavigate} />
+            ));
           }
           const Icon = s.icon;
           const containsActive = current?.section.key === s.key;
